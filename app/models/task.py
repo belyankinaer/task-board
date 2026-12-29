@@ -1,7 +1,8 @@
-from dataclasses import dataclass, field
 from datetime import datetime
 from enum import Enum
-import uuid
+from uuid import uuid4
+
+from pydantic import BaseModel, Field
 
 
 class Priority(str, Enum):
@@ -11,40 +12,34 @@ class Priority(str, Enum):
 
 
 def _generate_task_id() -> str:
-    return f"Task:{uuid.uuid4()}"
+    return f"Task:{uuid4()}"
 
 
 def _generate_type_task_id() -> str:
-    return f"TypeTask:{uuid.uuid4()}"
+    return f"TypeTask:{uuid4()}"
 
 
-def _now() -> datetime:
-    return datetime.now()
+class Task(BaseModel):
+    id: str = Field(default_factory=_generate_task_id, description="ID", examples = ["Task:1"])
+    number: str = Field(description="Номер задачи",examples = ["TaskType:1"])
+    number_seq: int = Field(default=0, description="Последовательный номер задачи с этим типом",examples = [1] )
+    title: str = Field(description="Заголовок задачи")
+    priority: Priority = Field(default=Priority.MEDIUM, description="Приоритет задачи")
+    type_id: str = Field(description="ID типа задачи")
+    status_id: str = Field(description="ID статуса задачи")
+    author_id: str = Field(description="ID автора")
+    created_by: str = Field(description="Кто создал")
+    created_at: datetime = Field(default_factory=datetime.now, description="Дата создания")
+    updated_by: str = Field(default="", description="Кто обновил")
+    updated_at: datetime = Field(default_factory=datetime.now,description="Дата обновления")
 
 
-@dataclass
-class Task:
-    id: str = field(default_factory=_generate_task_id, description="ID")
-    number: str = field(default="", description="Номер")
-    number_seq: int = field(default=0, description="Последовательный номер")
-    title: str = field(default="", description="Заголовок задачи")
-    priority: Priority = field(default=Priority.MEDIUM, description="Приоритет задачи")
-    type_id: str = field(default="", description="ID типа задачи")
-    status_id: str = field(default="", description="ID статуса задачи")
-    author_id: str = field(default="", description="ID автора")
-    created_by: str = field(default="", description="Кто создал")
-    created_at: datetime = field(default_factory=_now, description="Дата создания")
-    updated_by: str = field(default="", description="Кто обновил")
-    updated_at: datetime = field(default_factory=_now, description="Дата обновления")
-
-
-@dataclass
-class TypeTask:
-    id: str = field(default_factory=_generate_type_task_id, description="ID")
-    name: str = field(default="", description="Название")
-    prefix: str = field(default="", description="Префикс номера")
-    last_number: int = field(default=0, description="Последний номер")
-    created_by: str = field(default="", description="Кто создал")
-    created_at: datetime = field(default_factory=_now, description="Дата создания")
-    updated_by: str = field(default="", description="Кто обновил")
-    updated_at: datetime = field(default_factory=_now, description="Дата обновления")
+class TypeTask(BaseModel):
+    id: str = Field(default_factory=_generate_type_task_id, description="ID")
+    name: str = Field(description="Название")
+    prefix: str = Field(description="Префикс номера")
+    last_number: int = Field(default=0, description="Последний номер созданной задачи с этим типом")
+    created_by: str = Field(description="Кто создал")
+    created_at: datetime = Field(default_factory=datetime.now, description="Дата создания")
+    updated_by: str = Field(default="", description="Кто обновил")
+    updated_at: datetime = Field(default_factory=datetime.now, description="Дата обновления")
