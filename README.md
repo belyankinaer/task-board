@@ -340,7 +340,7 @@
 | Поле | Тип | Описание |
 |------|-----|----------|
 | `event_id` | int | счётчик внутри задачи (1, 2, 3…) |
-| `timestamp` | datetime | |
+| `created_at` | datetime | |
 | `user_id` | string | `User:<uuid>` |
 | `user_role` | string | роль на момент действия |
 | `action` | string | `created` / `field_change` / `status_change` / `archived` / `restored` |
@@ -410,7 +410,7 @@
   "events": [
     {
       "event_id": 1,
-      "timestamp": "2026-12-09T10:00:00",
+      "created_at": "2026-12-09T10:00:00",
       "user_id": "User:9c2b...",
       "user_role": "user",
       "action": "created",
