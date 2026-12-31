@@ -251,7 +251,8 @@
 ### 10.1 Общие принципы
 
 - Каждая сущность — **отдельный файл** в своей папке.
-- Идентификаторы: `<Entity>:<uuid>`; статусы — фиксированные `<Entity>:<slug>`.
+- Файлы именуются по ключу сущности: `<Entity>/<entity>_<key>.json` (`Status/status_<key>.json`). Ключ — uuid по умолчанию, но может быть и задан вручную (слово или число).
+- Идентификаторы: `<Entity>:<uuid>`; статусы — `<Entity>:<key>` (дефолтные ключи: `new`, `in_progress`, `pending`, `blocked`, `testing`, `done`, `archive`).
 - Во всех сущностях (кроме `TaskHistory`) — аудит-поля: `created_by`, `created_at`, `updated_by`, `updated_at`.
 - Для системных сущностей (дефолтные статусы) `created_by = User:system`.
 - Время — ISO 8601 (`YYYY-MM-DDTHH:MM:SS`).
@@ -272,15 +273,15 @@
 | `updated_by` | string | `User:<uuid>` |
 | `updated_at` | datetime | |
 
-### 10.3 Status — папка `Statuses/`
+### 10.3 Status — папка `Status/`
 
 Фиксированный набор; управление — в п. 12.
 
-Файл: `Statuses/<slug>.json`.
+Файл: `Status/status_<key>.json`.
 
 | Поле | Тип | Описание |
 |------|-----|----------|
-| `id` | string | `Status:new` / `in_progress` / `pending` / `blocked` / `testing` / `done` / `archive` |
+| `id` | string | `Status:<key>`: дефолтные `new` / `in_progress` / `pending` / `blocked` / `testing` / `done` / `archive`, произвольные — uuid или заданный вручную ключ |
 | `name` | string | название колонки |
 | `created_by` | string | `User:system` |
 | `created_at` | datetime | |
@@ -363,7 +364,7 @@
   "updated_at": "2026-12-09T10:00:00"
 }
 
-// Statuses/pending.json
+// Status/status_pending.json
 {
   "id": "Status:pending",
   "name": "Ожидание",
